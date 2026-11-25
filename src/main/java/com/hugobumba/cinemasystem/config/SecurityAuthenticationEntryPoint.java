@@ -8,12 +8,15 @@ import org.springframework.http.MediaType;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.time.Instant;
 
 @Component
 public class SecurityAuthenticationEntryPoint implements AuthenticationEntryPoint {
+    private static final Logger logger = LoggerFactory.getLogger(SecurityAuthenticationEntryPoint.class);
 
     @Override
     public void commence(
@@ -25,6 +28,13 @@ public class SecurityAuthenticationEntryPoint implements AuthenticationEntryPoin
         if (message == null || message.isBlank()) {
             message = "Authentication is required";
         }
+        logger.warn(
+                "event=security_401 method={} path={} remoteIp={} message=\"{}\"",
+                request.getMethod(),
+                request.getRequestURI(),
+                request.getRemoteAddr(),
+                escape(message)
+        );
 
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
@@ -39,6 +49,9 @@ public class SecurityAuthenticationEntryPoint implements AuthenticationEntryPoin
     }
 
     private String escape(String value) {
+        if (value == null) {
+            return "";
+        }
         return value
                 .replace("\\", "\\\\")
                 .replace("\"", "\\\"");

@@ -2,6 +2,8 @@ package com.hugobumba.cinemasystem.shared;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -17,6 +19,7 @@ import java.util.NoSuchElementException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+    private static final Logger logger = LoggerFactory.getLogger(ApiExceptionHandler.class);
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidation(
@@ -82,6 +85,28 @@ public class ApiExceptionHandler {
         return buildResponse(HttpStatus.FORBIDDEN, ex.getMessage(), request, null);
     }
 
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiErrorResponse> handleUnexpected(
+            Exception ex,
+            HttpServletRequest request
+    ) {
+        logger.error(
+                "event=server_500 method={} path={} remoteIp={} errorType={} message=\"{}\"",
+                request.getMethod(),
+                request.getRequestURI(),
+                request.getRemoteAddr(),
+                ex.getClass().getSimpleName(),
+                sanitize(ex.getMessage()),
+                ex
+        );
+        return buildResponse(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Unexpected server error",
+                request,
+                null
+        );
+    }
+
     private ResponseEntity<ApiErrorResponse> buildResponse(
             HttpStatus status,
             String message,
@@ -97,5 +122,12 @@ public class ApiExceptionHandler {
                 fieldErrors
         );
         return ResponseEntity.status(status).body(response);
+    }
+
+    private String sanitize(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace("\n", " ").replace("\r", " ").replace("\"", "'");
     }
 }
