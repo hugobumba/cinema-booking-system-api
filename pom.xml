@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.hugobumba</groupId>
-	<artifactId>cinemasystem</artifactId>
+	<artifactId>cinema-booking-system-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>Cinema Booking System API</name>
+	<description>Backend API for the Cinema Booking System (CBS)</description>
 	<url/>
 	<licenses>
 		<license/>

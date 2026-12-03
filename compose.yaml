@@ -3,7 +3,7 @@ services:
     image: 'postgres:17'
     container_name: 'postgres'
     environment:
-      - 'POSTGRES_DB=cinemasystem_db_dev'
+      - 'POSTGRES_DB=cinema_booking_system_api_dev'
       - 'POSTGRES_USER=postgres'
       - 'POSTGRES_PASSWORD=postgres'
     ports:

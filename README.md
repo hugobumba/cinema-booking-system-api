@@ -1,1 +1,1 @@
-# cinema-system
+# Cinema Booking System API (CBS)
