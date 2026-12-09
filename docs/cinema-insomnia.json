@@ -7,8 +7,8 @@
     {
       "_id": "wrk_cinema_completo",
       "_type": "workspace",
-      "name": "Cinema System - API e seguranca",
-      "description": "Colecao manual baseada no checkout 767f1b9 de 2026-11-24. Usar apenas base de dados de desenvolvimento/teste: alguns pedidos criam, alteram ou eliminam dados. Defina credenciais e execute os logins; copie accessToken para admin_token, customer_token e customer_b_token. Copie IDs reais das respostas para o ambiente; nao assuma que IDs 1 e 2 existem. Crie cinema, sala, lugares, filme e sessao futura nesta ordem antes de reservar. As descricoes indicam objetivos e condicoes; pedidos nao executam assercoes automaticamente. Os cenarios de seguranca assinalados como politica desejada podem detetar falhas na implementacao atual."
+      "name": "Cinema System - API and security",
+      "description": "Manual collection based on checkout 767f1b9 from 2026-11-24. Use only development/test databases: some requests create, update, or delete data. Set credentials and run login requests; copy accessToken into admin_token, customer_token, and customer_b_token. Copy real IDs from responses into the environment; do not assume IDs 1 and 2 exist. Create cinema, room, seats, movie, and a future showtime in this order before making reservations. Descriptions indicate goals and preconditions; requests do not run assertions automatically. Security scenarios marked as desired policy may reveal gaps in the current implementation."
     },
     {
       "_id": "env_cinema_completo",
@@ -46,8 +46,8 @@
       "_id": "fld_auth",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "01 - Autenticacao",
-      "description": "Registe dois clientes diferentes; preencha passwords no ambiente. Logins devolvem accessToken."
+      "name": "01 - Authentication",
+      "description": "Register two different customers; set passwords in the environment. Login requests return accessToken."
     },
     {
       "_id": "req_cinema_001",
@@ -222,7 +222,7 @@
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
       "name": "02 - Cinemas",
-      "description": "Administracao e consultas. Os exemplos de escrita criam ou alteram dados."
+      "description": "Administration and queries. Write examples create or modify data."
     },
     {
       "_id": "req_cinema_009",
@@ -341,7 +341,7 @@
       "_id": "fld_room",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "03 - Salas",
+      "name": "03 - Rooms",
       "description": ""
     },
     {
@@ -476,7 +476,7 @@
       "_id": "fld_seats",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "04 - Lugares",
+      "name": "04 - Seats",
       "description": ""
     },
     {
@@ -635,7 +635,7 @@
       "_id": "fld_movies",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "05 - Filmes",
+      "name": "05 - Movies",
       "description": ""
     },
     {
@@ -770,7 +770,7 @@
       "_id": "fld_shows",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "06 - Sessoes",
+      "name": "06 - Showtimes",
       "description": ""
     },
     {
@@ -934,8 +934,8 @@
       "_id": "fld_reservations",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "07 - Reservas e disponibilidade",
-      "description": "Testes dependentes: preparar sessao futura e lugares disponiveis."
+      "name": "07 - Reservations and availability",
+      "description": "Dependent tests: prepare a future showtime and available seats first."
     },
     {
       "_id": "req_cinema_045",
@@ -1270,7 +1270,7 @@
       "_id": "fld_validation",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "08 - Validacoes e conflitos",
+      "name": "08 - Validation and conflicts",
       "description": ""
     },
     {
@@ -1436,8 +1436,8 @@
       "_id": "fld_security",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "09 - Autorizacao e isolamento",
-      "description": "Politicas desejadas podem detetar falhas no estado atual. Nao executar criacao/eliminacao em producao."
+      "name": "09 - Authorization and isolation",
+      "description": "Desired policies may expose gaps in the current implementation. Do not run create/delete operations in production."
     },
     {
       "_id": "req_cinema_070",
@@ -1643,8 +1643,8 @@
       "_id": "fld_users",
       "_type": "request_group",
       "parentId": "wrk_cinema_completo",
-      "name": "10 - Utilizadores [administracao]",
-      "description": "Algumas permissoes de admin ainda nao estao aplicadas na API; usar admin_token."
+      "name": "10 - Users [administration]",
+      "description": "Some admin permissions are not fully enforced in the API yet; use admin_token."
     },
     {
       "_id": "req_cinema_081",
