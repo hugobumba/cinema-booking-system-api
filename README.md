@@ -84,6 +84,24 @@ cd /Users/ctw04252/Desktop/github/cbs/cinema-booking-system-api
 - Expected UI repository: `cinema-booking-system-ui`
 - Configure `VITE_API_URL=http://localhost:8090` in the UI `.env`
 
+## Date-time convention
+
+- API response date-time fields are emitted in UTC (`Z`), using ISO-8601 offset format.
+- Internally, date-times are persisted as local timestamps but mapped to UTC for API contracts.
+- UI clients should treat these values as UTC instants and render in user-local timezone.
+
+## Hosting configuration (demo-ready)
+
+Use production profile settings in hosted environments:
+
+- `SPRING_PROFILES_ACTIVE=prod`
+- `PORT` provided by your hosting platform (API reads `server.port=${PORT:8090}`)
+- `PROD_DB_URL`, `PROD_DB_USERNAME`, `PROD_DB_PASSWORD`
+- `JWT_SECRET`, `JWT_EXPIRATION_MS`
+- `CORS_ALLOWED_ORIGIN_PROD` set to the real UI URL
+
+For portfolio demos, keep production data empty and use development seed data only in non-prod environments.
+
 ## OpenAPI and Insomnia collection
 
 - Swagger UI: `http://localhost:8090/swagger-ui.html`
@@ -100,6 +118,5 @@ cd /Users/ctw04252/Desktop/github/cbs/cinema-booking-system-api
 
 - Technical showcase project, not production-ready for real payments.
 - No server-side JWT revocation after logout.
-- Backend still exposes date-time values without explicit timezone in the contract.
 - Production operation requires additional hardening (full observability, secret management, and abuse protection).
 
