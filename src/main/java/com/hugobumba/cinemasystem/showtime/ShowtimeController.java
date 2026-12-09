@@ -2,6 +2,7 @@ package com.hugobumba.cinemasystem.showtime;
 
 import com.hugobumba.cinemasystem.movie.Movie;
 import com.hugobumba.cinemasystem.room.Room;
+import com.hugobumba.cinemasystem.shared.time.UtcDateTimeMapper;
 import com.hugobumba.cinemasystem.showtime.dtos.ShowtimeRequestDTO;
 import com.hugobumba.cinemasystem.showtime.dtos.ShowtimeResponseDTO;
 import jakarta.validation.Valid;
@@ -87,7 +88,7 @@ public class ShowtimeController {
         response.setId(showtime.getId());
         response.setRoomId(showtime.getRoom().getId());
         response.setMovieId(showtime.getMovie().getId());
-        response.setStartTime(showtime.getStartTime());
+        response.setStartTime(UtcDateTimeMapper.toUtcOffsetDateTime(showtime.getStartTime()));
         response.setPrice(showtime.getPrice());
         return response;
     }

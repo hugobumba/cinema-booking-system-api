@@ -11,6 +11,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,6 +37,8 @@ class ShowtimeControllerTest {
         verify(showtimeService).listShowtimesByMovie(3L);
         assertEquals(1, result.size());
         assertEquals(3L, result.get(0).getMovieId());
+        assertEquals(ZoneOffset.UTC, result.get(0).getStartTime().getOffset());
+        assertEquals(LocalDateTime.of(2026, 1, 1, 12, 0), result.get(0).getStartTime().toLocalDateTime());
     }
 
     private Showtime buildShowtime() {

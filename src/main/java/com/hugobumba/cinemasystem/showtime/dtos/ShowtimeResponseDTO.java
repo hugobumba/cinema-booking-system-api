@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
@@ -13,6 +13,6 @@ public class ShowtimeResponseDTO {
     private Long id;
     private Long roomId;
     private Long movieId;
-    private LocalDateTime startTime;
+    private OffsetDateTime startTime;
     private BigDecimal price;
 }
