@@ -124,11 +124,13 @@ SELECT 'Michael', 'Deterministic test fixture', NULL, 'BIOGRAPHY', 90, 'ALL'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Michael');
 
 -- INSERT SHOWTIMES
+-- Use relative timestamps so test seeded sessions stay in the future.
+
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-01 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY,
     10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
@@ -137,14 +139,14 @@ WHERE c.name = 'Cinema Lisbon'
   AND r.number = '1'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-01 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-02 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY,
     10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
@@ -153,14 +155,14 @@ WHERE c.name = 'Cinema Lisbon'
   AND r.number = '1'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-02 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-01 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -169,14 +171,14 @@ WHERE c.name = 'Cinema Lisbon'
   AND r.number = '2'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-01 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-02 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -185,14 +187,14 @@ WHERE c.name = 'Cinema Lisbon'
   AND r.number = '2'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-02 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-01 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -201,14 +203,14 @@ WHERE c.name = 'Cinema Lisbon'
   AND r.number = '3'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-01 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-02 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -217,14 +219,14 @@ WHERE c.name = 'Cinema Lisbon'
   AND r.number = '3'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-02 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-01 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -233,14 +235,14 @@ WHERE c.name = 'Cinema Porto'
   AND r.number = '1'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-01 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-02 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -249,14 +251,14 @@ WHERE c.name = 'Cinema Porto'
   AND r.number = '1'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-02 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-01 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -265,14 +267,14 @@ WHERE c.name = 'Cinema Porto'
   AND r.number = '2'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-01 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-02 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -281,14 +283,14 @@ WHERE c.name = 'Cinema Porto'
   AND r.number = '2'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-02 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-01 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -297,14 +299,14 @@ WHERE c.name = 'Cinema Braga'
   AND r.number = '1'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-01 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '1' DAY
 );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
 SELECT
     r.id,
     m.id,
-    TIMESTAMP '2026-01-02 20:00:00',
+    CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY,
     10.00
 FROM room r
          JOIN cinema c ON c.id = r.cinema_id
@@ -313,5 +315,5 @@ WHERE c.name = 'Cinema Braga'
   AND r.number = '1'
   AND NOT EXISTS (
     SELECT 1 FROM showtime st
-    WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-01-02 20:00:00'
+    WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '20:00:00' + INTERVAL '2' DAY
 );

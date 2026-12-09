@@ -484,1202 +484,1204 @@ SELECT 'The Heart Is a Lonely Hunter 5', 'Vero pariatur similique ab error volup
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'The Heart Is a Lonely Hunter 5');
 
 -- SHOWTIMES
+-- Use relative timestamps so seeded sessions remain in the future over time.
+
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MannWisoky' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Lowe Inc' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Bahringer Hahn and Goldner' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema MarquardtFranecki' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 9.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 9.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '1'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 10.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 10.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '2'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 11.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 11.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '3'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-01 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'For Whom the Bell Tolls 1'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-01 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '1' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'A Confederacy of Dunces 2'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-02 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'I Will Fear No Evil 3'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-02 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '2' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 12:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'If I Forget Thee Jerusalem 4'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 12:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '12:00:00' + INTERVAL '3' DAY
   );
 
 INSERT INTO showtime (room_id, movie_id, start_time, price)
-SELECT r.id, m.id, TIMESTAMP '2026-02-03 18:00:00', 12.00
+SELECT r.id, m.id, CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY, 12.00
 FROM room r
 JOIN cinema c ON c.id = r.cinema_id
 JOIN movie m ON m.title = 'The Heart Is a Lonely Hunter 5'
 WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '4'
   AND NOT EXISTS (
-    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = TIMESTAMP '2026-02-03 18:00:00'
+    SELECT 1 FROM showtime st WHERE st.room_id = r.id AND st.start_time = CURRENT_DATE + TIME '18:00:00' + INTERVAL '3' DAY
   );
