@@ -15,15 +15,27 @@ jobs:
   secret-scan:
     name: Secret scan (GitGuardian)
     runs-on: ubuntu-latest
-    if: ${{ secrets.GITGUARDIAN_API_KEY != '' }}
 
     steps:
+      - name: Check GitGuardian key availability
+        id: gg_key
+        env:
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+        run: |
+          if [ -n "$GITGUARDIAN_API_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
+        if: steps.gg_key.outputs.enabled == 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: GitGuardian scan
+        if: steps.gg_key.outputs.enabled == 'true'
         uses: GitGuardian/ggshield/actions/secret@v1.38.0
         with:
           args: scan path .
