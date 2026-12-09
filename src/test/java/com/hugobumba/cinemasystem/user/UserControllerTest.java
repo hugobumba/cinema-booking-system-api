@@ -7,6 +7,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.security.Principal;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,5 +37,24 @@ class UserControllerTest {
         verify(userService).getUsersByRole(UserRole.CUSTOMER);
         assertEquals(1, result.size());
         assertEquals("john@mail.com", result.get(0).getEmail());
+    }
+
+    @Test
+    void getCurrentUserShouldResolveByPrincipalEmail() {
+        User user = new User();
+        user.setId(5L);
+        user.setName("Ana");
+        user.setEmail("ana@mail.com");
+        user.setRole(UserRole.ADMIN);
+        Principal principal = () -> "ana@mail.com";
+
+        when(userService.getUserByEmail("ana@mail.com")).thenReturn(user);
+
+        UserResponseDTO result = userController.getCurrentUser(principal);
+
+        verify(userService).getUserByEmail("ana@mail.com");
+        assertEquals(5L, result.getId());
+        assertEquals("ana@mail.com", result.getEmail());
+        assertEquals(UserRole.ADMIN, result.getRole());
     }
 }
