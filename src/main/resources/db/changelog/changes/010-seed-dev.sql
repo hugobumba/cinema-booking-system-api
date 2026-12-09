@@ -464,23 +464,23 @@ WHERE c.name = 'Cinema Monahan Schroeder and Donnelly' AND r.number = '4'
 
 -- MOVIES
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'For Whom the Bell Tolls 1', 'Adipisci saepe nisi quidem quisquam nesciunt quam atque quisquam similique sequi aperiam veniam nihil sequi nobis.', 'https://picsum.photos/seed/dev-movie-1/500/750', 'ACTION', 90, 'ALL'
+SELECT 'For Whom the Bell Tolls 1', 'Adipisci saepe nisi quidem quisquam nesciunt quam atque quisquam similique sequi aperiam veniam nihil sequi nobis.', 'https://placehold.co/500x750/111827/E4D161?text=For+Whom+the+Bell+Tolls+1', 'ACTION', 90, 'ALL'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'For Whom the Bell Tolls 1');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'A Confederacy of Dunces 2', 'Eius modi blanditiis ipsum molestias aut quibusdam itaque aperiam quisquam quos corporis voluptate minima laboriosam.', 'https://picsum.photos/seed/dev-movie-2/500/750', 'COMEDY', 97, 'AGE_6'
+SELECT 'A Confederacy of Dunces 2', 'Eius modi blanditiis ipsum molestias aut quibusdam itaque aperiam quisquam quos corporis voluptate minima laboriosam.', 'https://placehold.co/500x750/111827/E4D161?text=A+Confederacy+of+Dunces+2', 'COMEDY', 97, 'AGE_6'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'A Confederacy of Dunces 2');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'I Will Fear No Evil 3', 'Incidunt ab rerum quasi blanditiis dignissimos sed nobis sequi libero sed provident laborum qui distinctio.', 'https://picsum.photos/seed/dev-movie-3/500/750', 'DRAMA', 104, 'AGE_12'
+SELECT 'I Will Fear No Evil 3', 'Incidunt ab rerum quasi blanditiis dignissimos sed nobis sequi libero sed provident laborum qui distinctio.', 'https://placehold.co/500x750/111827/E4D161?text=I+Will+Fear+No+Evil+3', 'DRAMA', 104, 'AGE_12'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'I Will Fear No Evil 3');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'If I Forget Thee Jerusalem 4', 'Facere nihil sit vitae excepturi ipsa aperiam architecto officiis qui magni qui.', 'https://picsum.photos/seed/dev-movie-4/500/750', 'HORROR', 111, 'AGE_16'
+SELECT 'If I Forget Thee Jerusalem 4', 'Facere nihil sit vitae excepturi ipsa aperiam architecto officiis qui magni qui.', 'https://placehold.co/500x750/111827/E4D161?text=If+I+Forget+Thee+Jerusalem+4', 'HORROR', 111, 'AGE_16'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'If I Forget Thee Jerusalem 4');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'The Heart Is a Lonely Hunter 5', 'Vero pariatur similique ab error voluptates neque impedit veniam rerum reiciendis ipsam nostrum placeat tenetur ad nostrum.', 'https://picsum.photos/seed/dev-movie-5/500/750', 'THRILLER', 118, 'AGE_18'
+SELECT 'The Heart Is a Lonely Hunter 5', 'Vero pariatur similique ab error voluptates neque impedit veniam rerum reiciendis ipsam nostrum placeat tenetur ad nostrum.', 'https://placehold.co/500x750/111827/E4D161?text=The+Heart+Is+a+Lonely+Hunter+5', 'THRILLER', 118, 'AGE_18'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'The Heart Is a Lonely Hunter 5');
 
 -- SHOWTIMES

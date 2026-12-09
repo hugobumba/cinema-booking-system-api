@@ -92,36 +92,68 @@ AND NOT EXISTS (
 
 -- INSERT MOVIES
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'Fast and Furious', 'Deterministic test fixture', NULL, 'ACTION', 140, 'AGE_16'
+SELECT 'Fast and Furious', 'Deterministic test fixture', 'https://placehold.co/500x750/111827/E4D161?text=Fast+and+Furious', 'ACTION', 140, 'AGE_16'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Fast and Furious');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'Avatar', 'Deterministic test fixture', NULL, 'SCIENCE_FICTION', 150, 'AGE_12'
+SELECT 'Avatar', 'Deterministic test fixture', 'https://placehold.co/500x750/111827/E4D161?text=Avatar', 'SCIENCE_FICTION', 150, 'AGE_12'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Avatar');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'Spiderman', 'Deterministic test fixture', NULL, 'ACTION', 130, 'AGE_12'
+SELECT 'Spiderman', 'Deterministic test fixture', 'https://placehold.co/500x750/111827/E4D161?text=Spiderman', 'ACTION', 130, 'AGE_12'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Spiderman');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'Titanic', 'Deterministic test fixture', NULL, 'DRAMA', 145, 'AGE_18'
+SELECT 'Titanic', 'Deterministic test fixture', 'https://placehold.co/500x750/111827/E4D161?text=Titanic', 'DRAMA', 145, 'AGE_18'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Titanic');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'Up', 'Deterministic test fixture', NULL, 'ANIMATION', 100, 'AGE_6'
+SELECT 'Up', 'Deterministic test fixture', 'https://placehold.co/500x750/111827/E4D161?text=Up', 'ANIMATION', 100, 'AGE_6'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Up');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'Cinderella', 'Deterministic test fixture', NULL, 'ANIMATION', 110, 'AGE_6'
+SELECT 'Cinderella', 'Deterministic test fixture', 'https://placehold.co/500x750/111827/E4D161?text=Cinderella', 'ANIMATION', 110, 'AGE_6'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Cinderella');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'Jumanji', 'Deterministic test fixture', NULL, 'ADVENTURE', 120, 'AGE_12'
+SELECT 'Jumanji', 'Deterministic test fixture', 'https://placehold.co/500x750/111827/E4D161?text=Jumanji', 'ADVENTURE', 120, 'AGE_12'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Jumanji');
 
 INSERT INTO movie (title, description, poster_url, genre, duration_in_minutes, age_rating)
-SELECT 'Michael', 'Deterministic test fixture', NULL, 'BIOGRAPHY', 90, 'ALL'
+SELECT 'Michael', 'Deterministic test fixture', 'https://placehold.co/500x750/111827/E4D161?text=Michael', 'BIOGRAPHY', 90, 'ALL'
 WHERE NOT EXISTS (SELECT 1 FROM movie WHERE title = 'Michael');
+
+UPDATE movie
+SET poster_url = 'https://placehold.co/500x750/111827/E4D161?text=Fast+and+Furious'
+WHERE title = 'Fast and Furious';
+
+UPDATE movie
+SET poster_url = 'https://placehold.co/500x750/111827/E4D161?text=Avatar'
+WHERE title = 'Avatar';
+
+UPDATE movie
+SET poster_url = 'https://placehold.co/500x750/111827/E4D161?text=Spiderman'
+WHERE title = 'Spiderman';
+
+UPDATE movie
+SET poster_url = 'https://placehold.co/500x750/111827/E4D161?text=Titanic'
+WHERE title = 'Titanic';
+
+UPDATE movie
+SET poster_url = 'https://placehold.co/500x750/111827/E4D161?text=Up'
+WHERE title = 'Up';
+
+UPDATE movie
+SET poster_url = 'https://placehold.co/500x750/111827/E4D161?text=Cinderella'
+WHERE title = 'Cinderella';
+
+UPDATE movie
+SET poster_url = 'https://placehold.co/500x750/111827/E4D161?text=Jumanji'
+WHERE title = 'Jumanji';
+
+UPDATE movie
+SET poster_url = 'https://placehold.co/500x750/111827/E4D161?text=Michael'
+WHERE title = 'Michael';
 
 -- INSERT SHOWTIMES
 -- Use relative timestamps so test seeded sessions stay in the future.
