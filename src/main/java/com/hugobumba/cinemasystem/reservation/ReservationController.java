@@ -3,6 +3,7 @@ package com.hugobumba.cinemasystem.reservation;
 import com.hugobumba.cinemasystem.reservation.dtos.ReservationCreationRequestDTO;
 import com.hugobumba.cinemasystem.reservation.dtos.ReservationResponseDTO;
 import com.hugobumba.cinemasystem.reservation.dtos.ReservationStatusUpdateRequest;
+import com.hugobumba.cinemasystem.shared.time.UtcDateTimeMapper;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -95,8 +96,8 @@ public class ReservationController {
         response.setShowtimeId(reservation.getShowtime().getId());
         response.setStatus(reservation.getStatus());
         response.setTotalPrice(reservation.getTotalPrice());
-        response.setCreatedAt(reservation.getCreatedAt());
-        response.setUpdatedAt(reservation.getUpdatedAt());
+        response.setCreatedAt(UtcDateTimeMapper.toUtcOffsetDateTime(reservation.getCreatedAt()));
+        response.setUpdatedAt(UtcDateTimeMapper.toUtcOffsetDateTime(reservation.getUpdatedAt()));
         response.setSeatIds(
                 reservation.getReservationSeats()
                         .stream()

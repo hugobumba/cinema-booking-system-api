@@ -13,6 +13,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.LinkedHashSet;
 import java.util.List;
 
@@ -43,6 +44,7 @@ class ReservationControllerTest {
         verify(reservationService).createReservation(22L, List.of(7L, 3L));
         assertEquals(List.of(3L, 7L), response.getSeatIds());
         assertEquals(9L, response.getUserId());
+        assertEquals(ZoneOffset.UTC, response.getCreatedAt().getOffset());
     }
 
     @Test

@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -16,7 +18,7 @@ public class ReservationResponseDTO {
     private Long showtimeId;
     private ReservationStatus status;
     private BigDecimal totalPrice;
-    private java.time.LocalDateTime createdAt;
-    private java.time.LocalDateTime updatedAt;
-    private java.util.List<Long> seatIds;
+    private OffsetDateTime createdAt;
+    private OffsetDateTime updatedAt;
+    private List<Long> seatIds;
 }
