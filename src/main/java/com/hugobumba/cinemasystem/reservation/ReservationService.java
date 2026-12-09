@@ -26,19 +26,22 @@ public class ReservationService {
     private final UserRepository userRepository;
     private final ShowtimeRepository showtimeRepository;
     private final SeatRepository seatRepository;
+    private final ReservationExpirationProperties reservationExpirationProperties;
 
     public ReservationService(
             ReservationRepository reservationRepository,
             ReservationSeatRepository reservationSeatRepository,
             UserRepository userRepository,
             ShowtimeRepository showtimeRepository,
-            SeatRepository seatRepository
+            SeatRepository seatRepository,
+            ReservationExpirationProperties reservationExpirationProperties
     ) {
         this.reservationRepository = reservationRepository;
         this.reservationSeatRepository = reservationSeatRepository;
         this.userRepository = userRepository;
         this.showtimeRepository = showtimeRepository;
         this.seatRepository = seatRepository;
+        this.reservationExpirationProperties = reservationExpirationProperties;
     }
 
     public Reservation getReservationById(Long id) {
@@ -91,6 +94,9 @@ public class ReservationService {
         enforceUserCreationAccess(user);
         Showtime showtime = showtimeRepository.findById(showtimeId)
                 .orElseThrow(() -> new NoSuchElementException("Showtime not found: " + showtimeId));
+        if (showtime.getStartTime() != null && !showtime.getStartTime().isAfter(LocalDateTime.now())) {
+            throw new IllegalStateException("Cannot reserve seats for a session that already started");
+        }
 
         List<Seat> seats = seatRepository.findAllById(uniqueSeatIds);
         if (seats.size() != uniqueSeatIds.size()) {
@@ -131,7 +137,7 @@ public class ReservationService {
         return savedReservation;
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = ReservationConfirmationExpiredException.class)
     public Reservation confirmReservation(Long reservationId) {
         return updateReservationStatus(reservationId, ReservationStatus.CONFIRMED);
     }
@@ -141,7 +147,7 @@ public class ReservationService {
         return updateReservationStatus(reservationId, ReservationStatus.CANCELLED);
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = ReservationConfirmationExpiredException.class)
     public Reservation updateReservationStatus(Long reservationId, ReservationStatus targetStatus) {
         if (targetStatus == null) {
             throw new IllegalArgumentException("Reservation target status is required");
@@ -187,6 +193,15 @@ public class ReservationService {
         if (enforceAccessControl) {
             enforceReservationAccess(reservation);
         }
+
+        if (targetStatus == ReservationStatus.CONFIRMED && reservation.getStatus() == ReservationStatus.PENDING && isPendingReservationExpired(reservation)) {
+            releaseReservedSeats(reservation, ReservationStatus.EXPIRED);
+            reservation.setStatus(ReservationStatus.EXPIRED);
+            reservation.setUpdatedAt(LocalDateTime.now());
+            reservationRepository.save(reservation);
+            throw new ReservationConfirmationExpiredException("Reservation has expired and cannot be confirmed");
+        }
+
         ReservationStatus currentStatus = reservation.getStatus();
         if (!isTransitionAllowed(currentStatus, targetStatus, allowSystemExpiration)) {
             throw new IllegalStateException("Invalid reservation transition: " + currentStatus + " -> " + targetStatus);
@@ -248,6 +263,20 @@ public class ReservationService {
             reservationSeatRepository.deleteByIdShowtimeIdAndSeatId(showtimeId, seatId);
         }
         reservation.setReservationSeats(new HashSet<>());
+    }
+
+    private boolean isPendingReservationExpired(Reservation reservation) {
+        if (reservation.getCreatedAt() == null) {
+            return false;
+        }
+
+        long expirationMinutes = reservationExpirationProperties.getMinutes();
+        if (expirationMinutes <= 0) {
+            return false;
+        }
+
+        LocalDateTime cutoffDateTime = LocalDateTime.now().minusMinutes(expirationMinutes);
+        return reservation.getCreatedAt().isBefore(cutoffDateTime);
     }
 
     private boolean isTransitionAllowed(ReservationStatus from, ReservationStatus to, boolean allowSystemExpiration) {

@@ -48,6 +48,8 @@ class ReservationServiceTest {
     private ShowtimeRepository showtimeRepository;
     @Mock
     private SeatRepository seatRepository;
+    @Mock
+    private ReservationExpirationProperties reservationExpirationProperties;
 
     @InjectMocks
     private ReservationService reservationService;
@@ -144,6 +146,24 @@ class ReservationServiceTest {
         );
 
         assertEquals("One or more seats are already reserved for this showtime", exception.getMessage());
+        verify(reservationRepository, never()).save(any(Reservation.class));
+        verify(reservationSeatRepository, never()).saveAll(any());
+    }
+
+    @Test
+    void createReservationShouldRejectPastShowtime() {
+        User customer = authenticateCustomer(4L, "customer@mail.com");
+        Showtime showtime = buildShowtime(12L, 3L, BigDecimal.TEN);
+        showtime.setStartTime(LocalDateTime.now().minusMinutes(1));
+        when(userRepository.findById(customer.getId())).thenReturn(Optional.of(customer));
+        when(showtimeRepository.findById(showtime.getId())).thenReturn(Optional.of(showtime));
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> reservationService.createReservationForUser(4L, 12L, List.of(5L))
+        );
+
+        assertEquals("Cannot reserve seats for a session that already started", exception.getMessage());
         verify(reservationRepository, never()).save(any(Reservation.class));
         verify(reservationSeatRepository, never()).saveAll(any());
     }
@@ -289,6 +309,33 @@ class ReservationServiceTest {
         assertEquals(1, result.getReservationSeats().size());
         verify(reservationRepository).save(reservation);
         verifyNoInteractions(reservationSeatRepository);
+    }
+
+    @Test
+    void confirmReservationShouldExpirePendingReservationWhenPastExpirationWindow() {
+        User customer = authenticateCustomer(4L, "customer@mail.com");
+        Reservation reservation = buildReservation(
+                70L,
+                customer,
+                buildShowtime(12L, 3L, BigDecimal.TEN),
+                ReservationStatus.PENDING,
+                List.of(buildSeat(5L, 3L))
+        );
+        reservation.setCreatedAt(LocalDateTime.now().minusMinutes(30));
+        when(reservationExpirationProperties.getMinutes()).thenReturn(10L);
+        when(reservationRepository.findById(70L)).thenReturn(Optional.of(reservation));
+        when(reservationSeatRepository.existsByIdShowtimeIdAndSeatId(12L, 5L)).thenReturn(true);
+        when(reservationRepository.save(reservation)).thenReturn(reservation);
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> reservationService.confirmReservation(70L)
+        );
+
+        assertEquals("Reservation has expired and cannot be confirmed", exception.getMessage());
+        assertEquals(ReservationStatus.EXPIRED, reservation.getStatus());
+        verify(reservationSeatRepository).deleteByIdShowtimeIdAndSeatId(12L, 5L);
+        verify(reservationRepository).save(reservation);
     }
 
     @Test
