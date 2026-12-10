@@ -36,7 +36,7 @@ jobs:
 
       - name: GitGuardian scan
         if: steps.gg_key.outputs.enabled == 'true'
-        uses: GitGuardian/ggshield/actions/secret@v1.38.0
+        uses: GitGuardian/ggshield/actions/secret@v1.57.0
         with:
           args: scan path .
         env:
