@@ -34,3 +34,6 @@ build/
 .env
 data/
 docs/cinema-insomnia.json
+### Deploy / Docker ###
+deploy/.env
+*.env.local

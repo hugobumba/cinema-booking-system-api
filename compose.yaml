@@ -1,10 +1,40 @@
+# Desenvolvimento local.
+#   - Só a base de dados (usada pelo perfil dev / spring-boot-docker-compose):
+#       docker compose up -d postgres
+#   - Stack completa com a imagem de produção (testar o Dockerfile localmente):
+#       docker compose --profile full up --build
 services:
   postgres:
-    image: 'postgres:17'
-    container_name: 'postgres'
+    image: postgres:17-alpine
     environment:
-      - 'POSTGRES_DB=cinema_booking_system_api_dev'
-      - 'POSTGRES_USER=postgres'
-      - 'POSTGRES_PASSWORD=postgres'
+      POSTGRES_DB: cinema_booking_system_api_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
     ports:
-      - '5432:5432'
+      - "5432:5432"
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cinema_booking_system_api_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    profiles: ["full"]
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DEV_DB_URL: jdbc:postgresql://postgres:5432/cinema_booking_system_api_dev
+      DEV_DB_USERNAME: postgres
+      DEV_DB_PASSWORD: postgres
+      JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me-local-dev-secret-change-me}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-3600000}
+    ports:
+      - "8090:8090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata-dev:
