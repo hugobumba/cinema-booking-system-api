@@ -8,43 +8,29 @@ on:
     branches:
       - main
   schedule:
-    - cron: '21 3 * * 1'
+    - cron: "21 3 * * 1"
 
 permissions:
-  actions: read
   contents: read
-  security-events: write
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   analyze:
     name: Analyze (CodeQL)
     runs-on: ubuntu-latest
-
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: java-kotlin
+          build-mode: none
 
-      - name: Build
-        run: |
-          if [ -f "./mvnw" ]; then
-            chmod +x ./mvnw
-            ./mvnw -B -DskipTests compile
-          else
-            mvn -B -DskipTests compile
-          fi
-
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
-
+      - uses: github/codeql-action/analyze@v4

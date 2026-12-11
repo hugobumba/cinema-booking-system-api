@@ -1,0 +1,20 @@
+# Ação 1: push para uma feature branch -> feedback rápido (lint + build + testes).
+name: Feature branch
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - "dependabot/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feature-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/_ci.yml
