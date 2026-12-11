@@ -45,8 +45,15 @@ sudo -u "$DEPLOY_USER" docker network inspect cinema-net >/dev/null 2>&1 || dock
 echo "==> Firewall do SO (as imagens Oracle bloqueiam tudo exceto 22)"
 for rule in "-p tcp --dport 80" "-p tcp --dport 443" "-p udp --dport 443"; do
   # shellcheck disable=SC2086
-  iptables -C INPUT $rule -m conntrack --ctstate NEW -j ACCEPT 2>/dev/null \
-    || iptables -I INPUT 5 $rule -m conntrack --ctstate NEW -j ACCEPT
+  if ! iptables -C INPUT $rule -m conntrack --ctstate NEW -j ACCEPT 2>/dev/null; then
+    # Inserir antes da regra REJECT final da Oracle (se existir)
+    pos=$(iptables -L INPUT --line-numbers | awk '/REJECT/ {print $1; exit}')
+    if [ -n "$pos" ]; then
+      iptables -I INPUT "$pos" $rule -m conntrack --ctstate NEW -j ACCEPT
+    else
+      iptables -A INPUT $rule -m conntrack --ctstate NEW -j ACCEPT
+    fi
+  fi
 done
 netfilter-persistent save
 
