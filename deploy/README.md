@@ -17,7 +17,7 @@ Imagens: `ghcr.io/hugobumba/cinema-booking-system-{api,ui}` com as tags `sha-<co
 | Evento | Workflow | Jobs |
 |---|---|---|
 | push numa feature branch | `feature.yml` | Spotless, build, testes, JaCoCo |
-| PR para `main` | `pr.yml`, `pr-title.yml`, `codeql.yml`, `gitguardian.yml` | CI + dependency review + build da imagem, scan (Grype) e smoke test com Postgres real |
+| PR para `main` | `pr.yml`, `codeql.yml`, `gitguardian.yml` | CI + dependency review + build da imagem e smoke test com Postgres real |
 | merge na `main` | `main.yml` | CI -> imagem arm64 no GHCR -> deploy por SSH -> smoke test HTTPS -> rollback se falhar |
 
 ## Preparação única da VPS
