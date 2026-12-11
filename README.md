@@ -1,6 +1,7 @@
 # Cinema Booking System API (CBS)
 
-Backend REST API for managing movies, cinemas, rooms, seats, showtimes, and reservations.
+Backend REST API for managing movies, cinemas, rooms, seats, showtimes, and reservations.  
+Original Project link: https://roadmap.sh/projects/movie-reservation-system
 
 ## Objective
 
@@ -57,7 +58,6 @@ Profiles:
 ## Run locally
 
 ```bash
-cd /Users/ctw04252/Desktop/github/cbs/cinema-booking-system-api
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
@@ -68,14 +68,12 @@ Local API base URL: `http://localhost:8090`
 Run the full suite:
 
 ```bash
-cd /Users/ctw04252/Desktop/github/cbs/cinema-booking-system-api
 ./mvnw -q test
 ```
 
 Run a specific test:
 
 ```bash
-cd /Users/ctw04252/Desktop/github/cbs/cinema-booking-system-api
 ./mvnw -q -Dtest=UserControllerTest test
 ```
 
@@ -113,10 +111,3 @@ For portfolio demos, keep production data empty and use development seed data on
 - Architecture: `docs/architecture.md`
 - Business rules: `docs/business-rules.md`
 - Data model diagram: `docs/diagrams/data-model.png`
-
-## Known limitations
-
-- Technical showcase project, not production-ready for real payments.
-- No server-side JWT revocation after logout.
-- Production operation requires additional hardening (full observability, secret management, and abuse protection).
-
