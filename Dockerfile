@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---------- Build (corre na arquitetura do runner; o bytecode Java é portável) ----------
-FROM --platform=$BUILDPLATFORM maven:3.9-eclipse-temurin-17 AS build
+FROM --platform=$BUILDPLATFORM maven:3.10.0-eclipse-temurin-27 AS build
 WORKDIR /workspace
 
 # Dependências primeiro para aproveitar a cache de camadas
