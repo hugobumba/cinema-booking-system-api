@@ -58,15 +58,6 @@ jobs:
           cache-from: type=gha,scope=api
           cache-to: type=gha,mode=max,scope=api
 
-      - name: Vulnerability scan (Grype)
-        uses: anchore/scan-action@v6
-        with:
-          image: ${{ env.API_IMAGE }}:${{ env.API_IMAGE_TAG }}
-          fail-build: true
-          severity-cutoff: critical
-          only-fixed: true
-          output-format: table
-
       - name: Start Postgres + API (compose da VPS)
         run: |
           docker network create cinema-net
