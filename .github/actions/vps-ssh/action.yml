@@ -1,0 +1,40 @@
+name: VPS SSH
+description: Configura o alias SSH "vps" (chave privada + known_hosts verificados)
+inputs:
+  host:
+    description: IP ou hostname da VPS
+    required: true
+  user:
+    description: Utilizador SSH de deploy
+    required: true
+  private-key:
+    description: Chave privada SSH (ed25519)
+    required: true
+  known-hosts:
+    description: Saída de `ssh-keyscan -t ed25519 <host>`
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Configure SSH
+      shell: bash
+      env:
+        HOST: ${{ inputs.host }}
+        USER_NAME: ${{ inputs.user }}
+        KEY: ${{ inputs.private-key }}
+        KNOWN_HOSTS: ${{ inputs.known-hosts }}
+      run: |
+        install -d -m 700 ~/.ssh
+        printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+        chmod 600 ~/.ssh/deploy_key
+        printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+        cat > ~/.ssh/config <<CFG
+        Host vps
+          HostName $HOST
+          User $USER_NAME
+          IdentityFile ~/.ssh/deploy_key
+          IdentitiesOnly yes
+          StrictHostKeyChecking yes
+          ServerAliveInterval 30
+        CFG
+        ssh vps 'echo "SSH OK: $(hostname)"'

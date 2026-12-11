@@ -1,0 +1,137 @@
+# Ação 3: merge na main -> CI, imagem ARM64 no GHCR, deploy na VPS (ambiente "test"),
+# smoke test externo e rollback automático.
+name: Main - build & deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-test-api
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/_ci.yml
+
+  image:
+    name: Build & push image (linux/arm64)
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compute tag
+        id: tag
+        run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image metadata (labels OCI)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+
+      - name: Build & push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/arm64
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
+            ${{ env.IMAGE }}:test
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=api-arm64
+          cache-to: type=gha,mode=max,scope=api-arm64
+
+  deploy:
+    name: Deploy to VPS (test)
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: test
+      url: https://${{ vars.APP_DOMAIN }}
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup SSH
+        uses: ./.github/actions/vps-ssh
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          user: ${{ secrets.VPS_USER }}
+          private-key: ${{ secrets.VPS_SSH_KEY }}
+          known-hosts: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
+
+      - name: Upload deploy files
+        run: scp deploy/compose.test.yaml deploy/Caddyfile deploy/deploy.sh vps:/opt/cinema/api/
+
+      - name: Write .env on the VPS
+        env:
+          APP_DOMAIN: ${{ vars.APP_DOMAIN }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          ssh vps 'umask 077; cat > /opt/cinema/api/.env' <<EOF
+          APP_DOMAIN=${APP_DOMAIN}
+          POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+          JWT_SECRET=${JWT_SECRET}
+          EOF
+
+      - name: Deploy
+        id: deploy
+        env:
+          TAG: ${{ needs.image.outputs.tag }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+        run: |
+          echo "$GHCR_TOKEN" | ssh vps "docker login ghcr.io -u $GHCR_USER --password-stdin"
+          ssh vps "chmod +x /opt/cinema/api/deploy.sh && /opt/cinema/api/deploy.sh deploy $TAG"
+          ssh vps "docker logout ghcr.io" || true
+
+      - name: Smoke test (HTTPS público)
+        env:
+          URL: https://${{ vars.APP_DOMAIN }}
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "$URL/actuator/health" && curl -fsS -o /dev/null "$URL/api/movies"; then
+              echo; echo "Smoke test OK"; exit 0
+            fi
+            echo "Tentativa $i falhou, a aguardar..."; sleep 6
+          done
+          exit 1
+
+      - name: Rollback
+        if: failure() && steps.deploy.outcome == 'success'
+        run: ssh vps "/opt/cinema/api/deploy.sh rollback"
+
+      - name: Summary
+        if: success()
+        run: echo "### Deploy da API ${{ needs.image.outputs.tag }} em https://${{ vars.APP_DOMAIN }} ✅" >> "$GITHUB_STEP_SUMMARY"

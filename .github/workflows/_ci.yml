@@ -1,0 +1,43 @@
+# Workflow reutilizável: lint (Spotless), build, testes e cobertura.
+# Chamado por feature.yml, pr.yml e main.yml.
+name: CI (reusable)
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Lint, build & test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # o Spotless (ratchet) compara com origin/main
+
+      - name: Setup Java + Maven
+        uses: ./.github/actions/setup-java-maven
+
+      - name: Verify (Spotless check + testes + JaCoCo)
+        run: ./mvnw -B -ntp verify
+
+      - name: Coverage summary
+        if: always() && hashFiles('target/site/jacoco/jacoco.csv') != ''
+        run: |
+          awk -F, 'NR>1 {m+=$8; c+=$9} END {printf "### Cobertura (linhas): %.1f%% (%d/%d)\n", (m+c)?100*c/(m+c):0, c, m+c}' \
+            target/site/jacoco/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload test & coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-reports-${{ github.run_attempt }}
+          path: |
+            target/surefire-reports
+            target/site/jacoco
+          if-no-files-found: ignore
+          retention-days: 7

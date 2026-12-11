@@ -1,0 +1,21 @@
+# HTTPS automático (Let's Encrypt) para o domínio em APP_DOMAIN.
+# UI e API no mesmo domínio => sem CORS no browser.
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	@api path /api/* /actuator/health /actuator/health/* /swagger-ui* /v3/api-docs*
+	handle @api {
+		reverse_proxy api:8090
+	}
+
+	handle {
+		reverse_proxy ui:8080
+	}
+}

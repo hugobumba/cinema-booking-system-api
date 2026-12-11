@@ -1,0 +1,16 @@
+# Só o pom.xml e src/ são necessários para o build
+.git
+.github
+.idea
+.vscode
+*.iml
+target
+data
+docs
+scripts
+deploy
+.env
+.env.*
+compose*.yaml
+HELP.md
+README.md

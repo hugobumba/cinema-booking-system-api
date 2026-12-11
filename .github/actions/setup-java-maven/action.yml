@@ -1,0 +1,13 @@
+name: Setup Java + Maven
+description: JDK 17 (Temurin) com cache do repositório Maven
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: "17"
+        cache: maven
+    - name: Make Maven wrapper executable
+      shell: bash
+      run: chmod +x ./mvnw
