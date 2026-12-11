@@ -14,7 +14,7 @@ RUN --mount=type=cache,target=/root/.m2 mvn -B -DskipTests package \
  && java -Djarmode=tools -jar app.jar extract --layers --launcher --destination extracted
 
 # ---------- Runtime (linux/arm64 na VPS Oracle Ampere) ----------
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:24-jre
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends curl \
